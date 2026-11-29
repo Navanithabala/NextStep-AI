@@ -2,107 +2,93 @@ import streamlit as st
 
 st.set_page_config(
     page_title="NextStep AI",
-    page_icon="🚀",
+    page_icon="🎯",
     layout="wide"
 )
 
-# ---------- CAREER DATA ----------
+# ---------- CAREER DATABASE ----------
 CAREERS = {
     "Data Engineer": {
-        "skills": ["Python", "SQL", "Excel", "Data Structures", "ETL", "Cloud"],
-        "projects": [
-            "Student Performance Analytics",
-            "Real-Time Data Pipeline",
-            "Sales Data Warehouse"
-        ],
+        "skills": ["Python", "SQL", "Excel", "Data Analysis", "Cloud"],
+        "interests": ["Data", "Technology", "Problem Solving"],
+        "description": "Build data pipelines and systems that transform raw data into useful information.",
+        "projects": ["Student Performance Dashboard", "Data Cleaning Pipeline", "Sales Analytics"],
         "courses": [
-            ("Python for Everybody", "https://www.py4e.com/"),
-            ("SQL Tutorial", "https://www.w3schools.com/sql/"),
-            ("Google Cloud Learning", "https://cloud.google.com/learn")
+            ("Python", "https://www.kaggle.com/learn/python"),
+            ("SQL", "https://www.kaggle.com/learn/intro-to-sql"),
+            ("Pandas", "https://www.kaggle.com/learn/pandas")
         ]
     },
     "AI Engineer": {
-        "skills": ["Python", "Mathematics", "Machine Learning", "Deep Learning", "SQL"],
-        "projects": [
-            "AI Chatbot",
-            "Image Classification System",
-            "Smart Recommendation Engine"
-        ],
+        "skills": ["Python", "Machine Learning", "Statistics", "SQL"],
+        "interests": ["AI", "Technology", "Problem Solving"],
+        "description": "Build intelligent applications using AI and machine learning.",
+        "projects": ["AI Chatbot", "Student Result Predictor", "Smart Recommendation System"],
         "courses": [
-            ("Python for Everybody", "https://www.py4e.com/"),
-            ("Kaggle Learn", "https://www.kaggle.com/learn"),
-            ("Google Machine Learning", "https://developers.google.com/machine-learning")
+            ("Machine Learning", "https://www.kaggle.com/learn/intro-to-machine-learning"),
+            ("Google ML", "https://developers.google.com/machine-learning"),
+            ("Python", "https://www.kaggle.com/learn/python")
         ]
     },
     "Data Scientist": {
-        "skills": ["Python", "SQL", "Statistics", "Excel", "Machine Learning", "Data Visualization"],
-        "projects": [
-            "Student Result Prediction",
-            "Customer Behaviour Analysis",
-            "House Price Prediction"
-        ],
+        "skills": ["Python", "Statistics", "SQL", "Data Analysis", "Machine Learning"],
+        "interests": ["Data", "Research", "Problem Solving"],
+        "description": "Discover patterns in data and use evidence to support decisions.",
+        "projects": ["Customer Analysis", "House Price Prediction", "Student Data Analysis"],
         "courses": [
-            ("Kaggle Learn", "https://www.kaggle.com/learn"),
-            ("SQL Tutorial", "https://www.w3schools.com/sql/"),
-            ("Statistics Course", "https://www.khanacademy.org/math/statistics-probability")
+            ("Pandas", "https://www.kaggle.com/learn/pandas"),
+            ("Data Visualization", "https://www.kaggle.com/learn/data-visualization"),
+            ("Statistics", "https://www.khanacademy.org/math/statistics-probability")
         ]
     },
     "Web Developer": {
-        "skills": ["HTML", "CSS", "JavaScript", "Python", "SQL", "Git"],
-        "projects": [
-            "Personal Portfolio Website",
-            "Student Management System",
-            "Online Learning Platform"
-        ],
+        "skills": ["HTML", "CSS", "JavaScript", "Python", "SQL"],
+        "interests": ["Technology", "Design", "Problem Solving"],
+        "description": "Design and develop modern websites and interactive applications.",
+        "projects": ["Personal Portfolio", "Student Management System", "Learning Platform"],
         "courses": [
-            ("freeCodeCamp", "https://www.freecodecamp.org/"),
-            ("W3Schools", "https://www.w3schools.com/"),
-            ("GitHub Skills", "https://skills.github.com/")
+            ("HTML and CSS", "https://www.freecodecamp.org/learn/"),
+            ("JavaScript", "https://developer.mozilla.org/en-US/docs/Web/JavaScript"),
+            ("Web Development", "https://www.w3schools.com/")
         ]
     }
 }
-# ---------- SMART CAREER RECOMMENDATION ----------
 
-def recommend_careers(interests, skills):
-    career_scores = {
-        "Data Engineer": {
-            "keywords": ["Data", "Coding", "Technology"],
-            "skills": ["Python", "SQL", "Excel", "Java"]
-        },
-        "AI Engineer": {
-            "keywords": ["Artificial Intelligence", "Coding", "Technology"],
-            "skills": ["Python", "Java", "Machine Learning"]
-        },
-        "Data Scientist": {
-            "keywords": ["Data", "Artificial Intelligence", "Business"],
-            "skills": ["Python", "SQL", "Excel", "Statistics"]
-        },
-        "Web Developer": {
-            "keywords": ["Web Development", "Coding", "Technology"],
-            "skills": ["HTML", "CSS", "JavaScript", "Python"]
-        }
-    }
+SKILLS = [
+    "Python", "C Programming", "SQL", "Excel", "Data Analysis",
+    "Statistics", "Machine Learning", "Cloud",
+    "HTML", "CSS", "JavaScript"
+]
 
-    results = []
+INTERESTS = [
+    "Data", "AI", "Technology", "Research",
+    "Design", "Problem Solving"
+]
 
-    for career, requirements in career_scores.items():
-        interest_match = sum(
-            1 for item in interests
-            if item in requirements["keywords"]
-        )
+ROADMAP = [
+    ("Week 1", "Programming Basics", "Learn variables, data types and operators."),
+    ("Week 2", "Conditions and Loops", "Practice if statements, loops and logic."),
+    ("Week 3", "Python Functions", "Write reusable functions and solve problems."),
+    ("Week 4", "Data Structures", "Learn lists, dictionaries and sets."),
+    ("Week 5", "SQL Fundamentals", "Practice queries and database concepts."),
+    ("Week 6", "Data Handling", "Explore files, Excel and Pandas."),
+    ("Week 7", "Statistics", "Understand averages and basic probability."),
+    ("Week 8", "Data Visualization", "Create charts and understand patterns."),
+    ("Week 9", "Career Specialization", "Learn tools related to your selected career."),
+    ("Week 10", "Mini Project", "Build a practical project."),
+    ("Week 11", "Portfolio", "Document and publish your project."),
+    ("Week 12", "Career Preparation", "Practice interviews and review your skills.")
+]
 
-        skill_match = sum(
-            1 for item in skills
-            if item in requirements["skills"]
-        )
+PROJECTS = [
+    ("Student Performance Analyzer", "Analyze marks and attendance.", "Beginner"),
+    ("Personal Expense Tracker", "Track spending and monthly expenses.", "Beginner"),
+    ("Career Recommendation System", "Match skills with career paths.", "Intermediate"),
+    ("Real-Time Data Dashboard", "Display and analyze changing data.", "Advanced"),
+    ("Customer Segmentation", "Discover patterns in customer data.", "Intermediate"),
+    ("AI Prediction Application", "Create a basic machine learning model.", "Advanced")
+]
 
-        score = interest_match * 2 + skill_match
-
-        results.append((career, score))
-
-    results.sort(key=lambda item: item[1], reverse=True)
-
-    return results
 # ---------- SESSION STATE ----------
 if "profile" not in st.session_state:
     st.session_state.profile = None
@@ -110,281 +96,347 @@ if "profile" not in st.session_state:
 if "completed" not in st.session_state:
     st.session_state.completed = []
 
-# ---------- HEADER ----------
-st.title("🚀 NextStep AI")
-st.subheader("Your Personal AI Career Companion")
-st.write(
-    "Discover your career path, identify skill gaps, "
-    "follow a learning roadmap and track your progress."
-)
+# ---------- DESIGN ----------
+st.markdown("""
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap');
 
-st.divider()
+html, body, [class*="css"] {
+    font-family: 'DM Sans', sans-serif;
+}
+.stApp {
+    background: #f4f7f7;
+}
+.block-container {
+    max-width: 1250px;
+    padding-top: 2rem;
+}
+.hero {
+    background: linear-gradient(120deg, #102b3f, #176b67);
+    padding: 35px;
+    border-radius: 18px;
+    color: white;
+    margin-bottom: 25px;
+}
+.hero h1 {
+    font-size: 40px;
+    font-weight: 800;
+}
+.hero p {
+    color: #d7e9e7;
+    font-size: 16px;
+}
+.metric {
+    background: white;
+    border: 1px solid #e2e9e9;
+    border-radius: 14px;
+    padding: 20px;
+}
+.metric h2 {
+    color: #176b67;
+    font-size: 30px;
+}
+.metric p {
+    color: #65777d;
+}
+.panel {
+    background: white;
+    border: 1px solid #e2e9e9;
+    padding: 22px;
+    border-radius: 14px;
+    margin-bottom: 15px;
+}
+.stButton button {
+    border-radius: 9px;
+    font-weight: 600;
+}
+</style>
+""", unsafe_allow_html=True)
 
-# ---------- PROFILE ----------
-st.header("👨‍🎓 Create Your Student Profile")
+# ---------- SIDEBAR ----------
+with st.sidebar:
+    st.markdown("# 🎯 NextStep AI")
+    st.caption("YOUR CAREER DEVELOPMENT PARTNER")
+    st.divider()
 
-with st.form("profile_form"):
-    name = st.text_input("Your Name")
-    education = st.selectbox(
-        "Education",
-        ["B.E. / B.Tech", "B.Sc", "BCA", "MCA", "Other"]
-    )
-    year = st.selectbox(
-        "Academic Year",
-        ["First Year", "Second Year", "Third Year", "Final Year"]
-    )
-    interests = st.multiselect(
-        "Your Interests",
-        ["Artificial Intelligence", "Data", "Coding",
-         "Technology", "Business", "Web Development"]
-    )
-    skills = st.multiselect(
-        "Your Current Skills",
-        ["Python", "C", "Java", "SQL", "Excel", "HTML",
-         "CSS", "JavaScript", "Statistics", "Git",
-         "Machine Learning", "Data Structures"]
-    )
-    career = st.selectbox(
-        "Your Target Career",
-        list(CAREERS.keys())
+    page = st.radio(
+        "NAVIGATION",
+        [
+            "Overview",
+            "Career Explorer",
+            "Skill Analysis",
+            "Learning Roadmap",
+            "Project Lab",
+            "Analytics"
+        ]
     )
 
-    submitted = st.form_submit_button("✨ Generate My Career Plan")
+    st.divider()
+    st.markdown("### Student Profile")
 
-    if submitted:
+    old = st.session_state.profile or {}
+
+    with st.form("profile_form"):
+        name = st.text_input("Your name", value=old.get("name", ""))
+        interests = st.multiselect(
+            "Your interests",
+            INTERESTS,
+            default=old.get("interests", [])
+        )
+        skills = st.multiselect(
+            "Skills you already know",
+            SKILLS,
+            default=old.get("skills", [])
+        )
+        save = st.form_submit_button("Save Profile", use_container_width=True)
+
+    if save:
         if name.strip():
             st.session_state.profile = {
                 "name": name.strip(),
-                "education": education,
-                "year": year,
                 "interests": interests,
-                "skills": skills,
-                "career": career
+                "skills": skills
             }
-            st.session_state.completed = []
+            st.success("Profile saved!")
         else:
             st.warning("Please enter your name.")
 
-# ---------- CAREER ANALYSIS ----------
-if st.session_state.profile:
-    p = st.session_state.profile
-    career_data = CAREERS[p["career"]]
+    if st.button("Reset learning progress", use_container_width=True):
+        st.session_state.completed = []
+        st.success("Progress reset.")
 
-    required = career_data["skills"]
-    known = p["skills"]
-    missing = [s for s in required if s not in known]
-    matched = [s for s in required if s in known]
+# ---------- FUNCTIONS ----------
+def recommendations(profile):
+    result = []
 
-    score = round((len(matched) / len(required)) * 100)
+    for career, data in CAREERS.items():
+        matched = sum(s in data["skills"] for s in profile["skills"])
+        interest = sum(i in data["interests"] for i in profile["interests"])
 
-    st.divider()
-    st.header("📊 Your Career Dashboard")
+        total = len(data["skills"]) + len(data["interests"])
+        score = round((matched + interest) / total * 100)
 
-    st.success(f"Welcome, {p['name']}! Your career plan is ready.")
+        result.append((career, score))
 
-    c1, c2, c3 = st.columns(3)
-    c1.metric("Target Career", p["career"])
-    c2.metric("Skill Match", f"{score}%")
-    c3.metric("Skills to Learn", len(missing))
+    return sorted(result, key=lambda x: x[1], reverse=True)
 
-    st.progress(score / 100)
 
-    # ---------- CAREER RECOMMENDATION ----------
-    st.header("🎯 Career Recommendation")
-    st.write(
-        f"Based on your selected interests, current skills "
-        f"and career goal, your target path is **{p['career']}**."
+def need_profile():
+    if not st.session_state.profile:
+        st.warning("Create your profile using the sidebar to continue.")
+        return False
+    return True
+
+
+# ---------- MAIN HEADER ----------
+st.markdown("""
+<div class="hero">
+    <p>PERSONAL CAREER DEVELOPMENT PLATFORM</p>
+    <h1>Build your next step.</h1>
+    <p>Discover your strengths. Develop your skills. Shape your future.</p>
+</div>
+""", unsafe_allow_html=True)
+
+# ---------- OVERVIEW ----------
+if page == "Overview":
+
+    if need_profile():
+        p = st.session_state.profile
+        matches = recommendations(p)
+        progress = round(len(st.session_state.completed) / 12 * 100)
+
+        st.subheader(f"Welcome, {p['name']} 👋")
+        st.caption("Your personal career dashboard")
+
+        a, b, c = st.columns(3)
+
+        a.markdown(
+            f'<div class="metric"><h2>{len(p["skills"])}</h2><p>Current Skills</p></div>',
+            unsafe_allow_html=True
+        )
+        b.markdown(
+            f'<div class="metric"><h2>{len(p["interests"])}</h2><p>Interests Selected</p></div>',
+            unsafe_allow_html=True
+        )
+        c.markdown(
+            f'<div class="metric"><h2>{progress}%</h2><p>Learning Progress</p></div>',
+            unsafe_allow_html=True
+        )
+
+        st.markdown("### Your top career matches")
+
+        for career, score in matches[:3]:
+            st.markdown(f"**{career}**")
+            st.progress(score / 100)
+            st.caption(f"{score}% profile match")
+
+        st.markdown("### Your next actions")
+        st.info("Explore your career matches and complete your first roadmap task.")
+
+# ---------- CAREER EXPLORER ----------
+elif page == "Career Explorer":
+
+    if need_profile():
+        p = st.session_state.profile
+        matches = recommendations(p)
+
+        st.title("Career Explorer")
+        st.write("Explore career paths based on your skills and interests.")
+
+        for career, score in matches:
+            data = CAREERS[career]
+
+            with st.expander(f"{career}  |  {score}% match"):
+                st.write(data["description"])
+                st.markdown("**Important skills**")
+                st.write(", ".join(data["skills"]))
+                st.progress(score / 100)
+
+                st.markdown("**Suggested projects**")
+                for project in data["projects"]:
+                    st.write("•", project)
+
+# ---------- SKILL ANALYSIS ----------
+elif page == "Skill Analysis":
+
+    if need_profile():
+        p = st.session_state.profile
+        matches = recommendations(p)
+
+        selected = st.selectbox(
+            "Choose your target career",
+            list(CAREERS.keys())
+        )
+
+        required = CAREERS[selected]["skills"]
+        known = p["skills"]
+
+        matched = [s for s in required if s in known]
+        missing = [s for s in required if s not in known]
+
+        percentage = round(len(matched) / len(required) * 100)
+
+        st.title("Skill Gap Analysis")
+        st.caption(f"Your selected career: {selected}")
+
+        st.metric("Current skill match", f"{percentage}%")
+        st.progress(percentage / 100)
+
+        left, right = st.columns(2)
+
+        with left:
+            st.markdown("### Skills you have")
+            if matched:
+                for skill in matched:
+                    st.success("✓ " + skill)
+            else:
+                st.info("No matching skills yet.")
+
+        with right:
+            st.markdown("### Skills to develop")
+            if missing:
+                for skill in missing:
+                    st.warning("＋ " + skill)
+            else:
+                st.success("You have all listed skills!")
+
+        st.info("Your skill match is a simple comparison of your selected skills with the career requirements. It is not a professional assessment.")
+
+# ---------- LEARNING ROADMAP ----------
+elif page == "Learning Roadmap":
+
+    if need_profile():
+        st.title("Your 12-Week Learning Roadmap")
+        st.write("Build your knowledge through consistent weekly practice.")
+
+        for index, (week, title, description) in enumerate(ROADMAP):
+            done = index in st.session_state.completed
+
+            with st.container(border=True):
+                col1, col2 = st.columns([4, 1])
+
+                with col1:
+                    st.markdown(f"**{week} — {title}**")
+                    st.write(description)
+
+                with col2:
+                    if done:
+                        st.success("Completed")
+                    else:
+                        if st.button("Complete", key=f"task_{index}"):
+                            st.session_state.completed.append(index)
+                            st.rerun()
+
+        st.markdown("### Overall progress")
+        percentage = len(st.session_state.completed) / 12
+        st.progress(percentage)
+        st.write(f"{len(st.session_state.completed)} of 12 weeks completed")
+
+# ---------- PROJECT LAB ----------
+elif page == "Project Lab":
+
+    st.title("Project Lab")
+    st.write("Turn your knowledge into practical experience.")
+
+    level = st.selectbox(
+        "Filter by difficulty",
+        ["All", "Beginner", "Intermediate", "Advanced"]
     )
-    st.write("**Your profile:**")
-    st.write(f"- Education: {p['education']}")
-    st.write(f"- Academic year: {p['year']}")
-    st.write(f"- Interests: {', '.join(p['interests']) if p['interests'] else 'Not specified'}")
 
-    # ---------- SKILL GAP ----------
-    st.header("🔍 Skill Gap Analysis")
+    for title, description, difficulty in PROJECTS:
+        if level == "All" or level == difficulty:
+            with st.container(border=True):
+                st.markdown(f"### {title}")
+                st.write(description)
+                st.caption(f"Difficulty: {difficulty}")
 
-    left, right = st.columns(2)
+    if need_profile():
+        p = st.session_state.profile
+        matches = recommendations(p)
+        top_career = matches[0][0]
 
-    with left:
-        st.subheader("✅ Skills You Have")
-        if matched:
-            for skill in matched:
-                st.write(f"✅ {skill}")
-        else:
-            st.info("Start learning your first required skill!")
+        st.markdown("### Career-based project suggestions")
+        st.info(f"Your strongest current match is **{top_career}**.")
 
-    with right:
-        st.subheader("📚 Skills You Need")
-        if missing:
-            for skill in missing:
-                st.write(f"📌 {skill}")
-        else:
-            st.success("You have all the listed skills!")
+        for project in CAREERS[top_career]["projects"]:
+            st.write("•", project)
 
-    st.caption(
-        "Skill match is calculated from your selected skills "
-        "compared with the target career's skill requirements."
-    )
+# ---------- ANALYTICS ----------
+elif page == "Analytics":
 
-    # ---------- LEARNING ROADMAP ----------
-    st.divider()
-    st.header("🗺️ Personalised Learning Roadmap")
+    if need_profile():
+        p = st.session_state.profile
+        matches = recommendations(p)
 
-    roadmap = [
-        ("Phase 1: Foundations", "Learn programming basics and problem solving."),
-        ("Phase 2: Core Skills", "Build knowledge of SQL, data and your career-specific tools."),
-        ("Phase 3: Practical Learning", "Practise using real datasets and hands-on exercises."),
-        ("Phase 4: Projects", "Build projects and upload them to GitHub."),
-        ("Phase 5: Career Preparation", "Prepare your resume, portfolio and interview skills.")
-    ]
+        st.title("Your Learning Analytics")
+        st.caption("A snapshot of your career preparation.")
 
-    for title, description in roadmap:
-        st.markdown(f"**{title}**")
-        st.write(description)
+        progress = round(len(st.session_state.completed) / 12 * 100)
 
-    # ---------- FREE COURSES ----------
-    st.header("🎓 Free Learning Resources")
+        a, b, c = st.columns(3)
 
-    for title, url in career_data["courses"]:
-        st.markdown(f"- [{title}]({url})")
+        a.metric("Skills Selected", len(p["skills"]))
+        b.metric("Roadmap Completed", f"{progress}%")
+        c.metric("Career Paths", len(CAREERS))
 
-    # ---------- PROJECT RECOMMENDATIONS ----------
-    st.divider()
-    st.header("💡 Recommended Projects")
+        st.markdown("### Career match comparison")
 
-    for i, project in enumerate(career_data["projects"], 1):
-        st.write(f"**{i}. {project}**")
+        chart_data = {
+            career: score for career, score in matches
+        }
 
-    # ---------- PROGRESS TRACKER ----------
-    st.divider()
-    st.header("📈 Your Learning Progress")
+        st.bar_chart(chart_data)
 
-    tasks = [
-        "Complete programming fundamentals",
-        "Learn SQL basics",
-        "Practise core career skills",
-        "Complete one mini project",
-        "Upload a project to GitHub",
-        "Prepare a professional resume"
-    ]
+        st.markdown("### Learning progress")
+        st.progress(progress / 100)
+        st.write(f"{len(st.session_state.completed)} of 12 learning stages completed")
 
-    for task in tasks:
-        checked = task in st.session_state.completed
-        if st.checkbox(task, value=checked, key=task):
-            if task not in st.session_state.completed:
-                st.session_state.completed.append(task)
-        elif task in st.session_state.completed:
-            st.session_state.completed.remove(task)
+        st.markdown("### Profile summary")
+        st.write("**Name:**", p["name"])
+        st.write("**Interests:**", ", ".join(p["interests"]) or "Not selected")
+        st.write("**Skills:**", ", ".join(p["skills"]) or "Not selected")
 
-    total = len(tasks)
-    done = len(st.session_state.completed)
-    progress = done / total
-
-    st.progress(progress)
-    st.metric("Tasks Completed", f"{done}/{total}")
-
-    if done == total:
-        st.balloons()
-        st.success("Amazing! You completed your learning checklist.")
-
-    st.divider()
-    st.caption("NextStep AI | Build Skills. Build Projects. Build Your Future.")
-
-else:
-    st.info("👆 Complete your student profile above to generate your career plan.")
-    st.markdown("""
-    ### What NextStep AI offers
-    - 🎯 Career recommendations
-    - 🔍 Skill gap analysis
-    - 🗺️ Personalised learning roadmap
-    - 🎓 Free learning resources
-    - 💡 Project recommendations
-    - 📈 Learning progress tracking
-    """)
-   # ---------- ADVANCED ANALYTICS DASHBOARD ----------
-
+# ---------- FOOTER ----------
 st.divider()
-st.header("📊 Learning Analytics")
-st.caption("Understand your progress and plan your next move.")
-
-# Calculate analytics
-total_tasks = len(tasks)
-completed_tasks = len(st.session_state.completed)
-pending_tasks = total_tasks - completed_tasks
-
-completion_rate = (
-    completed_tasks / total_tasks * 100
-    if total_tasks > 0 else 0
-)
-
-# Summary cards
-a1, a2, a3, a4 = st.columns(4)
-
-a1.metric("Total Milestones", total_tasks)
-a2.metric("Completed", completed_tasks)
-a3.metric("Remaining", pending_tasks)
-a4.metric("Completion Rate", f"{completion_rate:.0f}%")
-
-# Progress visualisation
-st.subheader("Your Learning Journey")
-st.progress(completion_rate / 100)
-
-# Task breakdown chart
-import pandas as pd
-
-progress_data = pd.DataFrame({
-    "Status": ["Completed", "Remaining"],
-    "Tasks": [completed_tasks, pending_tasks]
-})
-
-st.bar_chart(
-    progress_data,
-    x="Status",
-    y="Tasks",
-    color="#258C83"
-)
-
-# Career readiness analysis
-st.subheader("Career Readiness Analysis")
-
-readiness_data = pd.DataFrame({
-    "Category": [
-        "Current Skills",
-        "Skill Gap",
-        "Learning Progress"
-    ],
-    "Percentage": [
-        score,
-        100 - score,
-        completion_rate
-    ]
-})
-
-st.bar_chart(
-    readiness_data,
-    x="Category",
-    y="Percentage",
-    color="#365D91"
-)
-
-# Personalised insights
-st.subheader("Your Insights")
-
-if completion_rate == 100:
-    st.success("You have completed all your learning milestones!")
-elif completion_rate >= 50:
-    st.info("Good progress! Continue building practical projects.")
-else:
-    st.info("Start with one learning milestone today. Small steps create progress.")
-
-if missing:
-    st.warning(
-        "Your next skill priority: " + ", ".join(missing[:3])
-    )
-else:
-    st.success("You have matched all listed career skills!")
-
-st.caption(
-    "Analytics are calculated from your current profile and "
-    "learning checklist. They are not predictions of employment."
-)
+st.caption("NEXTSTEP AI  |  Discover. Learn. Build. Grow.")
+st.caption("Career matches are guidance based on selected profile information, not guaranteed career predictions.")
