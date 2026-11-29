@@ -1,10 +1,35 @@
 import streamlit as st
+from google import genai
+import os
 
 st.set_page_config(
     page_title="NextStep AI",
     page_icon="🎯",
     layout="wide"
 )
+# ---------- GEMINI AI CONNECTION ----------
+
+@st.cache_resource
+def get_gemini_client():
+    api_key = st.secrets.get("GEMINI_API_KEY")
+    if not api_key:
+        return None
+    return genai.Client(api_key=api_key)
+
+client = get_gemini_client()
+
+def ask_gemini(prompt):
+    if client is None:
+        return "Gemini API key is not configured."
+
+    try:
+        response = client.models.generate_content(
+            model="gemini-2.5-flash",
+            contents=prompt
+        )
+        return response.text
+    except Exception as e:
+        return f"AI service error: {e}"
 
 # ---------- CAREER DATABASE ----------
 CAREERS = {
