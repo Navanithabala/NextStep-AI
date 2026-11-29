@@ -301,3 +301,90 @@ else:
     - 💡 Project recommendations
     - 📈 Learning progress tracking
     """)
+   # ---------- ADVANCED ANALYTICS DASHBOARD ----------
+
+st.divider()
+st.header("📊 Learning Analytics")
+st.caption("Understand your progress and plan your next move.")
+
+# Calculate analytics
+total_tasks = len(tasks)
+completed_tasks = len(st.session_state.completed)
+pending_tasks = total_tasks - completed_tasks
+
+completion_rate = (
+    completed_tasks / total_tasks * 100
+    if total_tasks > 0 else 0
+)
+
+# Summary cards
+a1, a2, a3, a4 = st.columns(4)
+
+a1.metric("Total Milestones", total_tasks)
+a2.metric("Completed", completed_tasks)
+a3.metric("Remaining", pending_tasks)
+a4.metric("Completion Rate", f"{completion_rate:.0f}%")
+
+# Progress visualisation
+st.subheader("Your Learning Journey")
+st.progress(completion_rate / 100)
+
+# Task breakdown chart
+import pandas as pd
+
+progress_data = pd.DataFrame({
+    "Status": ["Completed", "Remaining"],
+    "Tasks": [completed_tasks, pending_tasks]
+})
+
+st.bar_chart(
+    progress_data,
+    x="Status",
+    y="Tasks",
+    color="#258C83"
+)
+
+# Career readiness analysis
+st.subheader("Career Readiness Analysis")
+
+readiness_data = pd.DataFrame({
+    "Category": [
+        "Current Skills",
+        "Skill Gap",
+        "Learning Progress"
+    ],
+    "Percentage": [
+        score,
+        100 - score,
+        completion_rate
+    ]
+})
+
+st.bar_chart(
+    readiness_data,
+    x="Category",
+    y="Percentage",
+    color="#365D91"
+)
+
+# Personalised insights
+st.subheader("Your Insights")
+
+if completion_rate == 100:
+    st.success("You have completed all your learning milestones!")
+elif completion_rate >= 50:
+    st.info("Good progress! Continue building practical projects.")
+else:
+    st.info("Start with one learning milestone today. Small steps create progress.")
+
+if missing:
+    st.warning(
+        "Your next skill priority: " + ", ".join(missing[:3])
+    )
+else:
+    st.success("You have matched all listed career skills!")
+
+st.caption(
+    "Analytics are calculated from your current profile and "
+    "learning checklist. They are not predictions of employment."
+)
