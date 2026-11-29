@@ -323,8 +323,7 @@ elif page == "Career Explorer":
         st.divider()
         st.subheader("✨ Gemini AI Career Advisor")
         st.write("Get personalised career guidance based on your profile.")
-
-     if st.button("Generate my AI career advice", key="career_ai_advisor"):
+if st.button("Generate my AI career advice", key="career_ai_advisor"):
             prompt = f"""
             Act as a professional career counsellor.
             Student: {p['name']}
