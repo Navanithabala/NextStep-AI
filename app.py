@@ -16,7 +16,7 @@ def get_gemini_client():
         return None
     return genai.Client(api_key=api_key)
 
-client = get_gemini_client()
+client = None
 
 def ask_gemini(prompt):
     if client is None:
