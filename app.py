@@ -61,7 +61,48 @@ CAREERS = {
         ]
     }
 }
+# ---------- SMART CAREER RECOMMENDATION ----------
 
+def recommend_careers(interests, skills):
+    career_scores = {
+        "Data Engineer": {
+            "keywords": ["Data", "Coding", "Technology"],
+            "skills": ["Python", "SQL", "Excel", "Java"]
+        },
+        "AI Engineer": {
+            "keywords": ["Artificial Intelligence", "Coding", "Technology"],
+            "skills": ["Python", "Java", "Machine Learning"]
+        },
+        "Data Scientist": {
+            "keywords": ["Data", "Artificial Intelligence", "Business"],
+            "skills": ["Python", "SQL", "Excel", "Statistics"]
+        },
+        "Web Developer": {
+            "keywords": ["Web Development", "Coding", "Technology"],
+            "skills": ["HTML", "CSS", "JavaScript", "Python"]
+        }
+    }
+
+    results = []
+
+    for career, requirements in career_scores.items():
+        interest_match = sum(
+            1 for item in interests
+            if item in requirements["keywords"]
+        )
+
+        skill_match = sum(
+            1 for item in skills
+            if item in requirements["skills"]
+        )
+
+        score = interest_match * 2 + skill_match
+
+        results.append((career, score))
+
+    results.sort(key=lambda item: item[1], reverse=True)
+
+    return results
 # ---------- SESSION STATE ----------
 if "profile" not in st.session_state:
     st.session_state.profile = None
