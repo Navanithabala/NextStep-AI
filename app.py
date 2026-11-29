@@ -24,7 +24,7 @@ def ask_gemini(prompt):
 
     try:
         response = client.models.generate_content(
-            model="gemini-2.5-flash",
+            model="gemini-3.8-flash",
             contents=prompt
         )
         return response.text
@@ -348,33 +348,7 @@ elif page == "Career Explorer":
 
             st.markdown("### Your personalised career advice")
             st.markdown(advice)
-        st.subheader("✨ Gemini AI Career Advisor")
-        st.write("Get personalised career guidance based on your profile.")
-
-        if st.button("Generate my AI career advice"):
-            prompt = f"""
-            Act as a professional career counsellor.
-
-            Student name: {p['name']}
-            Interests: {p['interests']}
-            Current skills: {p['skills']}
-            Career matches: {matches[:3]}
-
-            Provide:
-            1. Best career path and why.
-            2. Three skills to learn next.
-            3. A practical 30-day learning plan.
-            4. Two portfolio project ideas.
-            5. One career preparation recommendation.
-
-            Use clear, practical and personalised advice.
-            """
-
-            with st.spinner("Gemini is analysing your profile..."):
-                advice = ask_gemini(prompt)
-
-            st.markdown("### Your personalised career advice")
-            st.markdown(advice)
+       
 # ---------- SKILL ANALYSIS ----------
 elif page == "Skill Analysis":
 
