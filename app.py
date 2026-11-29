@@ -324,30 +324,27 @@ elif page == "Career Explorer":
         st.subheader("✨ Gemini AI Career Advisor")
         st.write("Get personalised career guidance based on your profile.")
 
-        if st.button("Generate my AI career advice"):
+     if st.button("Generate my AI career advice", key="career_ai_advisor"):
             prompt = f"""
             Act as a professional career counsellor.
-
-            Student name: {p['name']}
+            Student: {p['name']}
             Interests: {p['interests']}
-            Current skills: {p['skills']}
+            Skills: {p['skills']}
             Career matches: {matches[:3]}
-
-            Provide:
-            1. Best career path and why.
-            2. Three skills to learn next.
-            3. A practical 30-day learning plan.
-            4. Two portfolio project ideas.
-            5. One career preparation recommendation.
-
-            Use clear, practical and personalised advice.
+            Give a practical career recommendation, three skills to learn,
+            a 30-day learning plan and two project ideas.
             """
 
-            with st.spinner("Gemini is analysing your profile..."):
-                advice = ask_gemini(prompt)
-
-            st.markdown("### Your personalised career advice")
-            st.markdown(advice)
+            with st.spinner("Connecting to Gemini..."):
+                try:
+                    advice = ask_gemini(prompt)
+                    if advice.startswith("AI service error:"):
+                        st.warning("Gemini is temporarily unavailable. Please try again later.")
+                    else:
+                        st.markdown("### Your personalised career advice")
+                        st.markdown(advice)
+                except Exception:
+                    st.warning("Gemini is temporarily unavailable.")  
        
 # ---------- SKILL ANALYSIS ----------
 elif page == "Skill Analysis":
